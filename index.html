@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRONOS ENGINE // Intel Registry: Viren Sheoran</title>
+    
+    <!-- Premium Global Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #060709;          /* Deep Void Black */
+            --bg-surface: #0d0f14;       /* High-Tech Card Surface */
+            --border-subtle: #1b1f28;    /* Sharp Slate Borders */
+            --accent-cyan: #00f0ff;      /* System Active Light */
+            --accent-blue: #3b82f6;      /* Interface Blue */
+            --text-primary: #f8fafc;     /* Pristine Off-White */
+            --text-secondary: #94a3b8;   /* Steel Gray */
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08), transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(0, 240, 255, 0.03), transparent 40%);
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 1100px;
+            background: rgba(13, 15, 20, 0.7);
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Top System Bar */
+        .system-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 30px;
+            margin-bottom: 35px;
+        }
+
+        .sys-identity h2 {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent-cyan);
+            margin-bottom: 6px;
+        }
+
+        .sys-identity h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 30%, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sys-badge {
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-cyan);
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* Main Workspace Grid */
+        .workspace-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 900px) {
+            .workspace-layout { grid-template-columns: 1fr; }
+        }
+
+        .panel-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .panel-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .panel-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-label::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent-blue);
+            border-radius: 50%;
+        }
+
+        .dossier-statement {
+            font-size: 1.15rem;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+
+        .dossier-statement strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Project Specific Focus: The Unlived Life */
+        .project-focus-card {
+            background: linear-gradient(145deg, #0e121a, #07090d);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .project-meta {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #f59e0b;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Metric/Skill Rows */
+        .metric-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background: rgba(6, 7, 9, 0.5);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+        }
+
+        .metric-info h4 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .metric-info p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .telemetry-status {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Registry Integration Nodes (Links) */
+        .external-node-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            background: rgba(6, 7, 9, 0.4);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .external-node-link:hover {
+            background: var(--text-primary);
+            color: var(--bg-deep);
+            border-color: var(--text-primary);
+            transform: translateX(4px);
+        }
+
+        .external-node-link span.node-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .external-node-link span.node-symbol {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* Automated Console Log Window */
+        .console-log-box {
+            background: #040507;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #64748b;
+            line-height: 1.6;
+            height: 110px;
+            overflow: hidden;
+        }
+
+        .console-cursor {
+            color: var(--accent-cyan);
+            animation: flash 1s infinite;
+        }
+
+        footer {
+            margin-top: 40px;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #475569;
+            letter-spacing: 1px;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+    </style>
+
+    <!-- Google Structured Knowledge Matrix Mapping -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Viren Sheoran",
+      "jobTitle": "Strategic Analyst, Author & Software Engineer",
+      "nationality": "India",
+      "sameAs": [
+        "https://ratings.fide.com/profile.php?id=35017551",
+        "https://worldchess.com"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Dashboard Top Header -->
+        <header class="system-header">
+            <div class="sys-identity">
+                <h2>Kronos Consortium // Global Network Node</h2>
+                <h1>Viren Sheoran</h1>
+            </div>
+            <div class="sys-badge">
+                <div class="badge-dot"></div>
+                <span>IDENTITY INDEXED</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Split Grid -->
+        <div class="workspace-layout">
+            
+            <!-- Left Grid Pane: Dossier and Projects -->
+            <div class="pane-primary">
+                
+                <div class="panel-card">
+                    <div class="panel-label">Consortium Entity Dossier</div>
+                    <p class="dossier-statement">
+                        Profile catalog updated by the secure intelligence matrix. Subject <strong>Viren Sheoran</strong> is verified as an active multidisciplinary developer and strategist originating from India. Evaluated for high-tier analytical processing, abstract logic synthesis, and clean architecture implementation.
+                    </p>
+                </div>
+
+                <div class="panel-card project-focus-card">
+                    <div class="panel-label">Active Intellectual Property Decryption</div>
+                    <div class="project-title">The Unlived Life</div>
+                    <div class="project-meta">Classification: Psychological Core Manuscript</div>
+                    <p class="dossier-statement" style="font-size: 1rem; color: #94a3b8;">
+                        A detailed structural treatise investigating human cognitive paradigms, unconscious behavior matrices, and systemic choice limitations. Project currently documented within private manuscript repositories.
+                    </p>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-label">Verified Tech &amp; Pattern Matrices</div>
+                    <div class="metric-stack">
+                        
+                        <div class="metric-row">
+                            <div class="metric-info">
+                                <h4>Python Ecosystem</h4>
+                                <p>System automation scripts, automation logic, core data structures</p>
+                            </div>
+                            <span class="telemetry-status">HIGH INTEGRITY</span>
+                        </div>
+
+                        <div class="metric-row">
+                            <div class="metric-info">
+                                <h4>Semantic HTML Architecture</h4>
+                                <p>Structured web formatting, visual DOM layout logic</p>
+                            </div>
+                            <span class="telemetry-status">STABLE</span>
+                        </div>
+
+                        <div class="metric-row">
+                            <div class="metric-info">
+                                <h4>Tactical Chess Telemetry</h4>
+                                <p>Strategic pattern indexing (Verified via FIDE Federation)</p>
+                            </div>
+                            <span class="telemetry-status">1500+ CORE</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Grid Pane: Links & System Logs -->
+            <div class="pane-secondary">
+                
+                <div class="panel-card">
+                    <div class="panel-label">Verified Registry Connections</div>
+                    
+                    <a href="https://ratings.fide.com/profile.php?id=35017551" target="_blank" class="external-node-link">
+                        <span class="node-title">FIDE International Directory</span>
+                        <span class="node-symbol">[DAT.LINK]</span>
+                    </a>
+
+                    <a href="https://worldchess.com" target="_blank" class="external-node-link">
+                        <span class="node-title">World Chess Telemetry Record</span>
+                        <span class="node-symbol">[SYS.TRACK]</span>
+                    </a>
+
+                    <a href="https://www.bribooks.com" target="_blank" class="external-node-link">
+                        <span class="node-title">BriBooks Literary Publications</span>
+                        <span class="node-symbol">[PUB.RECO]</span>
+                    </a>
+
+                    <a href="https://github.com" target="_blank" class="external-node-link">
+                        <span class="node-title">GitHub Source Frameworks</span>
+                        <span class="node-symbol">[SRC.REPO]</span>
+                    </a>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-label">Live Core Stream Logs</div>
+                    <div class="console-log-box" id="logTerminal">
+                        &gt; INITIALIZING KRONOS SECURE FEED...<br>
+                        &gt; NODE STABLE ON SERVER // 2026<br>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Dashboard Footer -->
+        <footer>
+            <span>SECURITY ACCESS PROFILE: LVL_4</span>
+            <span>SYSTEM MONITOR ACTIVE // 2026</span>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for Live Simulated Server Telemetry Logs -->
+    <script>
+        const logs = [
+            "CONNECT_SECURE_NODE: SUCCESS",
+            "CRAWLER_LOG: Mapping structural JSON Schema markup...",
+            "KNOWLEDGE_GRAPH: Sync parameter set to ACTIVE",
+            "DECRYPT_LOG: Parsing manuscript 'The Unlived Life'...",
+            "COMPUTE: Python system automation modules compiled cleanly.",
+            "REGISTRY: Cross-referencing FIDE entry #35017551...",
+            "TERMINAL STATUS: Security layer verification complete."
+        ];
+        
+        const box = document.getElementById('logTerminal');
+        let index = 0;
+
+        function addLog() {
+            if(index < logs.length) {
+                box.innerHTML += `&gt; ${logs[index]}<br>`;
+                box.scrollTop = box.scrollHeight;
+                index++;
+                setTimeout(addLog, Math.random() * 2000 + 1000);
+            } else {
+                box.innerHTML += `&gt; SYSTEM MONITOR RUNNING CONTINUOUSLY... <span class="console-cursor">■</span>`;
+            }
+        }
+        setTimeout(addLog, 1500);
+    </script>
+</body>
+</html>
